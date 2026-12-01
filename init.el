@@ -40,6 +40,10 @@ TRAMP connection or whether Emacs uses a graphical display."
 (make-directory (expand-file-name "auto-saves/" user-emacs-directory) t)
 (setq lock-file-name-transforms
       `((".*" ,(expand-file-name "lockfiles/" user-emacs-directory) t)))
+(make-directory (expand-file-name "lockfiles/" user-emacs-directory) t)
+
+;; do not generate lockfiles for remote (TRAMP) files
+(setq remote-file-name-inhibit-locks t)
 
 (add-to-list 'load-path (file-name-concat user-emacs-directory "lisp"))
 ;; Personal workstation tools; skip these on Linux experiment servers.
@@ -925,13 +929,18 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
    :map agent-shell-viewport-edit-mode-map
    ("M-n" . agent-shell-viewport-previous-history)
    ("M-p" . agent-shell-viewport-next-history))
+  :custom-face
+  (agent-shell-success ((t :inherit shadow)))
   :init
   (setq agent-shell-header-style 'text
         agent-shell-show-config-icons nil
         agent-shell-show-busy-indicator t
+        agent-shell-busy-indicator-frames "Working..."
+        agent-shell-prompt-busy-frames nil
         agent-shell-show-welcome-message nil
         agent-shell-chat-mode-enabled nil
-        agent-shell-preferred-agent-config 'codex)
+        agent-shell-preferred-agent-config 'antigravity
+        agent-shell-antigravity-acp-command '("agy" "acp"))
   :config
   (setq agent-shell-openai-default-model-id "gpt-6.2-sol"
         agent-shell-openai-default-config-options
@@ -963,7 +972,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
    '("\\*Messages\\*"
      "Output\\*$"
      "\\*Async Shell Command\\*"
-     magit-mode
+     magit-status-mode
      agent-shell-mode
      vc-compilation-mode
      help-mode
