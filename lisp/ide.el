@@ -97,14 +97,15 @@
 (use-package markdown-ts-mode
   :ensure nil)
 
-;; OCaml: keep Dune interaction and the OPAM switch menu.
+;; OCaml: keep Dune interaction and TRAMP-aware OPAM switch management.
 (use-package neocaml
   :ensure t
   :hook (neocaml-base-mode . neocaml-dune-interaction-mode))
 
-(use-package opam-switch-mode
-  :ensure t
-  :hook (neocaml-base-mode . opam-switch-mode))
+(use-package opam-switch
+  :ensure nil
+  :hook (neocaml-base-mode . opam-switch-mode)
+  :commands (opam-switch-set opam-switch-reset opam-switch-sync opam-switch-current))
 
 ;; Keep Lean's goal display available when LSP is started manually.
 (use-package lean4-mode
