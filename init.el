@@ -514,23 +514,7 @@ On a file or a non-file line, use the current Dired subdirectory."
   (setq org-agenda-files
         `(,org-directory
           ,(file-name-concat org-directory "projects")
-          ,(file-name-concat org-directory "courses")))
-  (add-to-list
-   'org-agenda-custom-commands
-   '("a" "Agenda and recent daily logs"
-     ((agenda ""
-              ((org-agenda-overriding-header "Daily logs — last 5 days")
-               (org-agenda-files
-                (list (expand-file-name "daily.org" org-directory)))
-               (org-agenda-start-day "-4d")
-               (org-agenda-span 5)
-               (org-agenda-start-on-weekday nil)
-               (org-agenda-include-inactive-timestamps t)
-               (org-agenda-show-all-dates t)
-               (org-agenda-use-time-grid nil)))
-      (agenda ""
-              ((org-agenda-overriding-header "Weekly agenda")
-               (org-agenda-span 'week)))))))
+          ,(file-name-concat org-directory "courses"))))
 
 ;; This is a steal from https://protesilaos.com/emacs/denote#h:998ae528-9276-47ec-b642-3d7355a38f27
 (use-package denote
