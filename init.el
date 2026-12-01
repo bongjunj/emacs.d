@@ -954,12 +954,6 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   :config
   (setq htmlize-output-type 'inline-css))
 
-(use-package tramp-rpc
-  :after tramp
-  :vc (:url "https://github.com/ArthurHeymans/emacs-tramp-rpc"
-       :rev :newest
-       :lisp-dir "lisp"))
-
 (use-package popper
   :ensure t
   :demand t
