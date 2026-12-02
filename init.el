@@ -186,7 +186,21 @@ TRAMP connection or whether Emacs uses a graphical display."
   (setq doric-themes-to-toggle '(doric-almond doric-obsidian))
   (setq doric-themes-to-rotate '(doric-almond doric-lilac doric-marble doric-obsidian))
 
+  (defun bongjun/doric-themes-custom-faces ()
+    "Style faces left unstyled by `doric-themes'."
+    (doric-themes-with-colors
+      (custom-set-faces
+       `(log-edit-headers-separator
+         ((default :extend t)
+          (((type tty))
+           :foreground ,border :strike-through t)
+          (t
+           :height 1 :background ,border :foreground ,border))))))
+
+  (add-hook 'doric-themes-after-load-theme-hook #'bongjun/doric-themes-custom-faces)
+
   (doric-themes-select 'doric-marble))
+
 
   ;; ;; To load a random theme instead, use something like one of these:
   ;;
