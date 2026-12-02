@@ -340,6 +340,8 @@ On a file or a non-file line, use the current Dired subdirectory."
         ("c" . #'bongjun/dired-do-compress-to-async))
   :custom
   (dired-clean-confirm-killing-deleted-buffers nil)
+  (dired-recursive-deletes 'always)
+  (dired-recursive-copies 'always)
   :hook
   (dired-mode . dired-hide-details-mode))
 
@@ -648,7 +650,7 @@ On a file or a non-file line, use the current Dired subdirectory."
   :custom
   (company-backends '(company-capf))
   (company-minimum-prefix-length 2)
-  (company-idle-delay 2)
+  (company-idle-delay 0.2)
   :config
   (global-company-mode 1))
 
