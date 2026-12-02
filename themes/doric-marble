@@ -1,0 +1,30 @@
+# Doric Marble — extracted from the installed doric-themes 1.4.0 for Emacs.
+# Original theme: Protesilaos Stavrou; Copyright (C) 2025–2026 Free Software Foundation, Inc.
+# Source: https://github.com/protesilaos/doric-themes
+# License: GPL-3.0-or-later; https://www.gnu.org/licenses/gpl-3.0.html
+# Local source: ~/.emacs.d/elpa/doric-themes-1.4.0/doric-marble-theme.el
+
+background = #ededed
+foreground = #202020
+cursor-color = #403030
+cursor-text = #ededed
+selection-background = #b0b0b0
+selection-foreground = #404040
+
+# ANSI colors follow doric-themes.el, including identical normal/bright hues.
+palette = 0=#000000
+palette = 1=#a01010
+palette = 2=#106710
+palette = 3=#60400f
+palette = 4=#103077
+palette = 5=#700d50
+palette = 6=#005355
+palette = 7=#b3b3b3
+palette = 8=#4d4d4d
+palette = 9=#a01010
+palette = 10=#106710
+palette = 11=#60400f
+palette = 12=#103077
+palette = 13=#700d50
+palette = 14=#005355
+palette = 15=#ffffff
