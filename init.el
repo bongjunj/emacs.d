@@ -338,6 +338,8 @@ On a file or a non-file line, use the current Dired subdirectory."
   (:map dired-mode-map
         ([remap find-file] . #'bongjun/dired-find-file)
         ("c" . #'bongjun/dired-do-compress-to-async))
+  :custom
+  (dired-clean-confirm-killing-deleted-buffers nil)
   :hook
   (dired-mode . dired-hide-details-mode))
 
@@ -646,7 +648,7 @@ On a file or a non-file line, use the current Dired subdirectory."
   :custom
   (company-backends '(company-capf))
   (company-minimum-prefix-length 2)
-  (company-idle-delay nil)
+  (company-idle-delay 2)
   :config
   (global-company-mode 1))
 
@@ -980,7 +982,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
    '("\\*Messages\\*"
      "Output\\*$"
      "\\*Async Shell Command\\*"
-     magit-status-mode
+     magit-status-mode ;;
      agent-shell-mode
      vc-compilation-mode
      help-mode
