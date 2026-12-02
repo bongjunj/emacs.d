@@ -984,8 +984,6 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
    '("\\*Messages\\*"
      "Output\\*$"
      "\\*Async Shell Command\\*"
-     magit-status-mode ;;
-     agent-shell-mode
      vc-compilation-mode
      help-mode
      compilation-mode))
