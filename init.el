@@ -177,10 +177,7 @@ TRAMP connection or whether Emacs uses a graphical display."
 (use-package doric-themes
   :ensure t
   :demand t
-  :bind
-  (("C-c t t" . doric-themes-rotate)
-   (:repeat-map doric-themes-repeat-map
-                ("t" . doric-themes-rotate)))
+  :bind (("<f5>" . doric-themes-rotate))
   :config
   ;; These are the default values.
   (setq doric-themes-to-toggle '(doric-almond doric-obsidian))
