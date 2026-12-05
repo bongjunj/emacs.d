@@ -198,7 +198,12 @@ TRAMP connection or whether Emacs uses a graphical display."
 
   (add-hook 'doric-themes-after-load-theme-hook #'bongjun/doric-themes-custom-faces)
 
-  (doric-themes-select 'doric-marble))
+  (if (daemonp)
+      (add-hook 'server-after-make-frame-hook
+                (lambda ()
+                  (unless custom-enabled-themes
+                    (doric-themes-select 'doric-marble))))
+    (doric-themes-select 'doric-marble)))
 
 
   ;; ;; To load a random theme instead, use something like one of these:
@@ -637,11 +642,15 @@ On a file or a non-file line, use the current Dired subdirectory."
   :init
   (marginalia-mode 1))
 
+(setq tab-always-indent 'complete)
 (use-package company
   :ensure t
   :demand t
   :bind
-  (:map company-active-map
+  (:map company-mode-map
+        ("M-TAB" . company-complete)
+        ("M-i" . company-complete)
+   :map company-active-map
         ("M-i" . company-complete-common)
         ("M-n" . company-select-next)
         ("M-p" . company-select-previous)
@@ -649,7 +658,7 @@ On a file or a non-file line, use the current Dired subdirectory."
   :custom
   (company-backends '(company-capf))
   (company-minimum-prefix-length 2)
-  (company-idle-delay 0.2)
+  (company-idle-delay nil)
   :config
   (global-company-mode 1))
 
