@@ -1,5 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
+;; Primary Use: emacs terminal mode with ghostty
+
 (require 'cl-lib)
 
 ;;; Code:
