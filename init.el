@@ -1001,11 +1001,3 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   (setopt popper-window-height 15
           popper-group-function #'popper-group-by-project))
 
-(use-package smartparens
-  :ensure smartparens  ;; install the package
-  :hook (prog-mode text-mode markdown-mode) ;; add `smartparens-mode` to these hooks
-  :config
-  ;; load default config
-  (require 'smartparens-config))
-
-
