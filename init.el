@@ -919,7 +919,8 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 (use-package multiple-cursors
   :ensure t
   :bind
-  (("C-M-y" . mc/mark-all-dwim)))
+  (("C-M-l" . mc/mark-all-like-this-dwim)
+   ("C-M-;" . mc/mark-next-like-this)))
 
 (require 'ansi-color)
 (defun colorize-compilation-buffer ()
