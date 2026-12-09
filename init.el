@@ -1002,3 +1002,8 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   (setopt popper-window-height 15
           popper-group-function #'popper-group-by-project))
 
+(let ((why3el (expand-file-name
+               "~/.local/share/creusot/_opam/share/emacs/site-lisp/why3.elc")))
+  (when (file-readable-p why3el)
+    (require 'why3 why3el)))
+
