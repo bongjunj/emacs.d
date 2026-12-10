@@ -39,3 +39,4 @@ custom.el
 backups/
 auto-saves/
 lockfiles/
+/forge-database.sqlite

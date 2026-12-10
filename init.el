@@ -460,6 +460,17 @@ On a file or a non-file line, use the current Dired subdirectory."
   (setq magit-commit-show-diff nil)
   (setq magit-define-global-key-bindings 'default))
 
+(setq auth-sources
+      (if (bongjun/local-machine-p)
+          '(macos-keychain-internet "~/.authinfo")
+        '("~/.authinfo")))
+
+;; machine api.github.com login bongjunj^forge password YOUR_GITHUB_TOKEN
+;; chmod 600 ~/.authinfo
+(use-package forge
+  :ensure t
+  :after magit)
+
 ;;; Controls how to display buffers
 (setq switch-to-buffer-obey-display-actions nil)
 (setq switch-to-buffer-in-dedicated-window 'pop)
