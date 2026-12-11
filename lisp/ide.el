@@ -97,10 +97,20 @@
 (use-package markdown-ts-mode
   :ensure nil)
 
-;; OCaml: keep Dune interaction and TRAMP-aware OPAM switch management.
+;; OCaml: keep Dune/REPL interaction and TRAMP-aware OPAM switch management.
 (use-package neocaml
   :ensure t
-  :hook (neocaml-base-mode . neocaml-dune-interaction-mode))
+  :hook ((neocaml-base-mode . neocaml-dune-interaction-mode)
+         (neocaml-base-mode . neocaml-repl-minor-mode)))
+
+(use-package hol-light-repl
+  :ensure nil
+  :hook (neocaml-base-mode . hol-light--maybe-enable-completion)
+  :commands (hol-light-repl
+             bongjun/hol-light-repl
+             hol-light-completion-mode
+             hol-light-refresh-theorems
+             hol-light-reset-completion-cache))
 
 (use-package opam-switch
   :ensure nil
