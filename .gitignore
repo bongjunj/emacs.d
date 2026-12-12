@@ -41,3 +41,4 @@ auto-saves/
 lockfiles/
 /forge-database.sqlite
 /neocaml-repl-history
+/osx-dictionary-last-dictionary

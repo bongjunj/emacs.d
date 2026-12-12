@@ -3,7 +3,8 @@
 ;;; Commentary:
 ;; Add Expreg's region sizes to Embark's target cycle in Lisp buffers and
 ;; buffers with an active Tree-sitter parser.  Keep semantic targets and
-;; minibuffer behavior.  Add a Git commit target with a Magit action, and
+;; minibuffer behavior.  Add a Git commit target with a Magit action,
+;; dictionary lookup actions via `osx-dictionary' when available, and
 ;; hide the mode line in Embark's live and completions collection windows.
 
 ;;; Code:
@@ -85,6 +86,10 @@ mark and Expreg's expansion history untouched."
 (add-to-list 'embark-keymap-alist
              '(git-commit . bongjun/embark-git-commit-map))
 (add-to-list 'embark-target-finders #'bongjun/embark-target-git-commit)
+
+(when (fboundp 'osx-dictionary-search-input)
+  (keymap-set embark-identifier-map "D" #'osx-dictionary-search-input)
+  (keymap-set embark-region-map "D" #'osx-dictionary-search-input))
 
 ;; Hide the mode line in Embark's live and completions collection windows.
 (add-to-list 'display-buffer-alist

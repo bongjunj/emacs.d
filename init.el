@@ -887,6 +887,10 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
   :config
   (setq alert-default-style 'osx-notifier))
 
+(when (bongjun/local-machine-p)
+  (use-package osx-dictionary
+    :ensure t))
+
 (use-package embark
   :ensure t
   :bind
@@ -1006,6 +1010,7 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
      "\\*Async Shell Command\\*"
      vc-compilation-mode
      help-mode
+     osx-dictionary-mode
      compilation-mode))
   :config
   (popper-mode +1)
