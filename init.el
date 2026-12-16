@@ -668,6 +668,11 @@ On a file or a non-file line, use the current Dired subdirectory."
         ("M-<return>" . company-complete-selection))
   :custom
   (company-backends '(company-capf))
+  ;; Avoid `company-childframe' (new default in company 1.1.0 on Emacs 31/macOS),
+  ;; whose posframe child-frame detaches and drifts on macOS NS while typing.
+  (company-frontends '(company-pseudo-tooltip-unless-just-one-frontend
+                       company-preview-if-just-one-frontend
+                       company-echo-metadata-frontend))
   (company-minimum-prefix-length 2)
   (company-idle-delay nil)
   :config
@@ -889,7 +894,11 @@ Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
 
 (when (bongjun/local-machine-p)
   (use-package osx-dictionary
-    :ensure t))
+    :ensure t
+    :bind (:map osx-dictionary-mode-map
+           ;; Use `quit-window' so `popper' manages the popup cleanly instead of
+           ;; restoring a stale saved window configuration.
+           ("q" . quit-window))))
 
 (use-package embark
   :ensure t
